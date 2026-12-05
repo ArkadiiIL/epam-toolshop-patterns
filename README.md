@@ -1,4 +1,4 @@
-# Toolshop Test Automation Framework
+# Toolshop Test Automation Patterns
 
 Test automation framework for https://practicesoftwaretesting.com/ (Toolshop).
 EPAM Automated Testing in Java course task. Based on my previous WebDriver task.
