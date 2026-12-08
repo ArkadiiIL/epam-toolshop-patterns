@@ -1,16 +1,13 @@
 package com.epam.training.student_arkadii_ilinov.pages.component;
 
-import com.epam.training.student_arkadii_ilinov.pages.BasePage;
-import com.epam.training.student_arkadii_ilinov.pages.ContactPage;
-import com.epam.training.student_arkadii_ilinov.pages.LoginPage;
-import com.epam.training.student_arkadii_ilinov.pages.MessagesPage;
+import com.epam.training.student_arkadii_ilinov.pages.*;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 import java.util.List;
 
-public class Header extends BasePage {
+public class Header extends BaseComponent {
     @FindBy(css = "a[data-test='nav-cart']")
     private List<WebElement> cartNav;
 
