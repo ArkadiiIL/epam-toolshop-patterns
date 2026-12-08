@@ -4,9 +4,19 @@ import java.util.Arrays;
 import java.util.Locale;
 
 public enum BrowserType {
-    CHROME,
-    FIREFOX,
-    EDGE;
+    CHROME(new ChromeDriverCreator()),
+    FIREFOX(new FirefoxDriverCreator()),
+    EDGE(new EdgeDriverCreator());
+
+    private final DriverCreator creator;
+
+    BrowserType(DriverCreator creator) {
+        this.creator = creator;
+    }
+
+    public DriverCreator getCreator() {
+        return creator;
+    }
 
     public static BrowserType fromString(String browser) {
         if (browser == null || browser.isBlank()) {
