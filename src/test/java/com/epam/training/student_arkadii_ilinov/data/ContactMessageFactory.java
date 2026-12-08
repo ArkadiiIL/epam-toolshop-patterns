@@ -1,15 +1,16 @@
 package com.epam.training.student_arkadii_ilinov.data;
 
-import static com.epam.training.student_arkadii_ilinov.config.TestDataReader.readProperty;
+import com.epam.training.student_arkadii_ilinov.config.TestDataReader;
 
 public final class ContactMessageFactory {
     private ContactMessageFactory() {
     }
 
     public static ContactMessage createNewMessage() {
+        TestDataReader reader = TestDataReader.getInstance();
         return new ContactMessage(
-                readProperty("contact.subject"),
-                readProperty("contact.message")
+                reader.readProperty("contact.subject"),
+                reader.readProperty("contact.message")
         );
     }
 }

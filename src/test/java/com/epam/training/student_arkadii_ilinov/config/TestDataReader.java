@@ -9,40 +9,50 @@ import java.io.UncheckedIOException;
 import java.util.Properties;
 
 public final class TestDataReader {
+    private static TestDataReader instance;
     private static final Logger LOGGER = LogManager.getLogger(TestDataReader.class);
-    private static final String PROPERTIES_FILE = ConfigReader.getEnvironment() + ".properties";
-    private static final Properties PROPERTIES = loadProperties();
+    private final String propertiesFile;
+    private final Properties properties;
 
     private TestDataReader() {
+        propertiesFile = ConfigReader.getEnvironment() + ".properties";
+        properties = loadProperties();
     }
 
-    public static String getBaseUrl() {
+    public static synchronized TestDataReader getInstance() {
+        if (instance == null) {
+            instance = new TestDataReader();
+        }
+        return instance;
+    }
+
+    public String getBaseUrl() {
         return readProperty("base.url");
     }
 
-    public static String readProperty(String key) {
-        String property = PROPERTIES.getProperty(key);
+    public String readProperty(String key) {
+        String property = properties.getProperty(key);
         if (property == null) {
             throw new IllegalStateException(
-                    "Property '%s' not found in '%s'".formatted(key, PROPERTIES_FILE)
+                    "Property '%s' not found in '%s'".formatted(key, propertiesFile)
             );
         }
         return property;
     }
 
-    private static Properties loadProperties() {
-        Properties properties = new Properties();
-        try (InputStream fileStream = TestDataReader.class.getClassLoader().getResourceAsStream(PROPERTIES_FILE)) {
+    private Properties loadProperties() {
+        Properties loadedProperties = new Properties();
+        try (InputStream fileStream = TestDataReader.class.getClassLoader().getResourceAsStream(propertiesFile)) {
             if (fileStream == null) {
                 throw new IllegalStateException(
-                        "Properties file '%s' not found in classpath".formatted(PROPERTIES_FILE)
+                        "Properties file '%s' not found in classpath".formatted(propertiesFile)
                 );
             }
-            properties.load(fileStream);
-            LOGGER.info("Loaded test data from '{}'", PROPERTIES_FILE);
+            loadedProperties.load(fileStream);
+            LOGGER.info("Loaded test data from '{}'", propertiesFile);
         } catch (IOException e) {
-            throw new UncheckedIOException("Failed to load properties file '%s'".formatted(PROPERTIES_FILE), e);
+            throw new UncheckedIOException("Failed to load properties file '%s'".formatted(propertiesFile), e);
         }
-        return properties;
+        return loadedProperties;
     }
 }
