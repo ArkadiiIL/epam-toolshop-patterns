@@ -11,17 +11,17 @@ public final class UserFactory {
 
     public static User createNewUser() {
         TestDataReader reader = TestDataReader.getInstance();
-        return new User(
-                reader.readProperty("user.firstName"),
-                reader.readProperty("user.lastName"),
-                getDateOfBirth(reader),
-                reader.readProperty("user.country"),
-                reader.readProperty("user.postalCode"),
-                reader.readProperty("user.houseNumber"),
-                reader.readProperty("user.phone"),
-                RandomGeneratorUtil.generateEmail(),
-                RandomGeneratorUtil.generatePassword()
-        );
+        return User.builder()
+                .firstName(reader.readProperty("user.firstName"))
+                .lastName(reader.readProperty("user.lastName"))
+                .dateOfBirth(getDateOfBirth(reader))
+                .country(reader.readProperty("user.country"))
+                .postalCode(reader.readProperty("user.postalCode"))
+                .houseNumber(reader.readProperty("user.houseNumber"))
+                .phone(reader.readProperty("user.phone"))
+                .email(RandomGeneratorUtil.generateEmail())
+                .password(RandomGeneratorUtil.generatePassword())
+                .build();
     }
 
     private static LocalDate getDateOfBirth(TestDataReader reader) {
