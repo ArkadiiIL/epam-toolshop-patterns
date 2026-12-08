@@ -1,5 +1,6 @@
-package com.epam.training.student_arkadii_ilinov.driver;
+package com.epam.training.student_arkadii_ilinov.driver.creator;
 
+import com.epam.training.student_arkadii_ilinov.driver.decorator.LoggingWebDriver;
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.WebDriver;
 
@@ -12,6 +13,6 @@ public abstract class DriverCreator {
     public final WebDriver create() {
         WebDriver driver = createDriver();
         driver.manage().window().setSize(new Dimension(DEFAULT_WIDTH, DEFAULT_HEIGHT));
-        return driver;
+        return new LoggingWebDriver(driver);
     }
 }
