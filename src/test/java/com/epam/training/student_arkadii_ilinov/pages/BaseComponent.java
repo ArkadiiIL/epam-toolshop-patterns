@@ -2,10 +2,7 @@ package com.epam.training.student_arkadii_ilinov.pages;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.openqa.selenium.NoSuchElementException;
-import org.openqa.selenium.TimeoutException;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -25,6 +22,7 @@ public abstract class BaseComponent {
     protected BaseComponent(WebDriver driver) {
         this.driver = driver;
         wait = new WebDriverWait(driver, WAIT_TIMEOUT);
+        wait.ignoring(StaleElementReferenceException.class);
         PageFactory.initElements(driver, this);
     }
 
