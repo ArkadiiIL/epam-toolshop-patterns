@@ -2,7 +2,6 @@ package com.epam.training.student_arkadii_ilinov.tests;
 
 import com.epam.training.student_arkadii_ilinov.config.ConfigReader;
 import com.epam.training.student_arkadii_ilinov.driver.BrowserType;
-import com.epam.training.student_arkadii_ilinov.driver.DriverFactory;
 import com.epam.training.student_arkadii_ilinov.driver.DriverManager;
 import com.epam.training.student_arkadii_ilinov.listeners.TestListener;
 import org.openqa.selenium.WebDriver;
@@ -16,7 +15,7 @@ public abstract class BaseTest {
     @BeforeMethod(alwaysRun = true)
     public void setUp() {
         BrowserType browserType = BrowserType.fromString(ConfigReader.getBrowser());
-        DriverManager.setDriver(DriverFactory.createDriver(browserType));
+        DriverManager.setDriver(browserType.getCreator().create());
     }
 
     @AfterMethod(alwaysRun = true)
